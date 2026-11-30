@@ -16,7 +16,7 @@ describe("demo analytics seed plan", () => {
       mode: "dry-run",
       clients: 6,
       orders: 15,
-      productPrices: 50,
+      productPrices: 51,
       minOrdersPerClient: 2,
       statuses: {
         CANCELLED: 2,
