@@ -52,7 +52,7 @@ export async function processApplication(
       fallbackQuantity: 1,
     });
   }
-  let record: OrderApplicationRecord = {
+  const record: OrderApplicationRecord = {
     ...base,
     type: "order",
     products: input.productSlugs.map((slug) => {
@@ -61,7 +61,6 @@ export async function processApplication(
       return { ...product, quantity: quantitiesBySlug.get(slug) ?? 1 };
     }),
   };
-  const message = formatTelegramApplication(record);
   const dbInput: DbWriteInput = {
     requestId,
     firstName: input.firstName,
@@ -83,7 +82,7 @@ export async function processApplication(
       ? JSON.stringify(input.attribution.sessionHistory)
       : (input.sessionHistory ?? dependencies.extraFields?.sessionHistory),
     attribution: input.attribution,
-    telegramPayload: message,
+    telegramPayload: (orderNumber) => formatTelegramApplication({ ...record, orderNumber }),
     products: record.products.map((product) => ({ slug: product.slug, quantity: product.quantity ?? 1 })),
   };
   const idempotency = context
@@ -130,6 +129,7 @@ export async function processApplication(
     return {
       accepted: true,
       requestId: dbResult.orderId,
+      orderNumber: dbResult.orderNumber,
       type: record.type,
       delivery: { telegram: "sent" },
       outcome: "success",
@@ -140,15 +140,16 @@ export async function processApplication(
     return {
       accepted: true,
       requestId: dbResult.orderId,
+      orderNumber: dbResult.orderNumber,
       type: record.type,
       delivery: { telegram: "pending" },
       outcome: "in_progress",
     };
   }
-  const activeRequestId = dbResult.orderId;
-  record = { ...record, requestId: activeRequestId };
+  const { orderId: activeRequestId, orderNumber } = dbResult;
+  const savedRecord = { ...record, requestId: activeRequestId, orderNumber };
   const outboxResult = await (dependencies.deliverOutbox ?? deliverTelegramOutbox)(activeRequestId, (payload) =>
-    dependencies.sendTelegram(record, payload),
+    dependencies.sendTelegram(savedRecord, payload),
   );
   const delivery = { telegram: outboxResult.delivery };
   dependencies.logger?.({
@@ -163,5 +164,5 @@ export async function processApplication(
     }),
     durationMs: Date.now() - startedAt,
   });
-  return { accepted: true, requestId: activeRequestId, type: record.type, delivery, outcome: "success" };
+  return { accepted: true, requestId: activeRequestId, orderNumber, type: record.type, delivery, outcome: "success" };
 }

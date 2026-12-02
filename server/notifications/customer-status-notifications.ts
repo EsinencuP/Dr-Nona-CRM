@@ -89,6 +89,7 @@ export async function processStatusNotification(
     where: { id: orderId },
     select: {
       id: true,
+      orderNumber: true,
       locale: true,
       client: { select: { phoneNormalized: true, customerNotificationsOptOutAt: true } },
     },
@@ -97,7 +98,7 @@ export async function processStatusNotification(
   if (order.client.customerNotificationsOptOutAt) return { outcome: "opted_out" as const };
   if (!/^\+373\d{8}$/u.test(order.client.phoneNormalized)) return { outcome: "invalid_phone" as const };
   const locale = order.locale === "ro-MD" ? "ro-MD" : "ru-MD";
-  const body = config.templates[locale].replaceAll("{requestId}", order.id);
+  const body = config.templates[locale].replaceAll("{requestId}", String(order.orderNumber));
   const existing = await db.customerNotification.upsert({
     where: { orderId_status: { orderId: order.id, status } },
     create: {

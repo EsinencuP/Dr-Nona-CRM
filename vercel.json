@@ -1,4 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "test \"$VERCEL_PROJECT_ID\" = \"prj_PPc4qFMax3GnHoAPrh4tKbPLTHRr\"",
   "buildCommand": "npm run db:migrate:deploy && npm run build"
 }

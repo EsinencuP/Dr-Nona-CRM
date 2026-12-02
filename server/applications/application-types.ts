@@ -36,6 +36,7 @@ type ApplicationRecordBase = {
 
 export type OrderApplicationRecord = ApplicationRecordBase & {
   type: "order";
+  orderNumber?: number;
   products: ApplicationProduct[];
 };
 
@@ -80,6 +81,7 @@ export type ApplicationServiceResult = {
   /** Present only after a committed CRM order transaction or verified replay. */
   accepted?: true;
   requestId: string;
+  orderNumber?: number;
   type: ApplicationInput["type"];
   delivery: {
     telegram: DeliveryStatus;

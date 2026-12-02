@@ -2,6 +2,7 @@ import type { PrismaClient } from "@prisma/client";
 
 import { getPrismaClient } from "../../src/lib/prisma";
 import { createPrismaRateLimitIncrement } from "../http/application-rate-limit";
+import { parseOrderNumber } from "../orders/order-number";
 import { createHash, createHmac } from "node:crypto";
 
 const RATE_LIMIT = 12;
@@ -61,11 +62,13 @@ export async function completeTelegramCommandAudit(
   });
 }
 
-export async function getRedactedOrderSummary(orderId: string, db: PrismaClient = getPrismaClient()) {
+export async function getRedactedOrderSummary(reference: string, db: PrismaClient = getPrismaClient()) {
+  const orderNumber = parseOrderNumber(reference);
   const order = await db.order.findUnique({
-    where: { id: orderId },
+    where: orderNumber === undefined ? { id: reference } : { orderNumber },
     select: {
       id: true,
+      orderNumber: true,
       type: true,
       status: true,
       createdAt: true,
@@ -76,13 +79,14 @@ export async function getRedactedOrderSummary(orderId: string, db: PrismaClient 
   const items = order.items.length
     ? order.items.map((item) => `${item.productSlug} ×${item.quantity}`).join(", ")
     : "без товаров";
-  return [
-    `Заявка #${order.id}`,
+  const text = [
+    `Заявка #${order.orderNumber}`,
     `Тип: ${order.type}`,
     `Статус: ${order.status}`,
     `Создана: ${order.createdAt.toISOString()}`,
     `Состав: ${items}`,
   ].join("\n");
+  return { orderId: order.id, text };
 }
 
 export async function getOverdueOrderSummary(now = new Date(), slaMinutes = 60, db: PrismaClient = getPrismaClient()) {
@@ -91,13 +95,13 @@ export async function getOverdueOrderSummary(now = new Date(), slaMinutes = 60, 
     db.order.count({ where: { status: "NEW", createdAt: { lte: threshold } } }),
     db.order.findMany({
       where: { status: "NEW", createdAt: { lte: threshold } },
-      select: { id: true, createdAt: true },
+      select: { orderNumber: true, createdAt: true },
       orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       take: 5,
     }),
   ]);
   const lines = orders.map(
-    (order) => `#${order.id} · ${Math.floor((now.getTime() - order.createdAt.getTime()) / 60_000)} мин`,
+    (order) => `#${order.orderNumber} · ${Math.floor((now.getTime() - order.createdAt.getTime()) / 60_000)} мин`,
   );
   return [`Просрочено NEW: ${count} (SLA ${slaMinutes} мин)`, ...lines].join("\n");
 }
@@ -105,7 +109,7 @@ export async function getOverdueOrderSummary(now = new Date(), slaMinutes = 60, 
 export const TELEGRAM_MANAGER_HELP = [
   "Команды Dr. Nona CRM:",
   "/status processing|delivery|done|cancelled — ответом на карточку заявки",
-  "/order <полный ID> — обезличенная сводка",
+  "/order <8-значный номер> — обезличенная сводка",
   "/overdue — просроченные NEW по SLA 60 минут",
   "/help — эта справка",
 ].join("\n");

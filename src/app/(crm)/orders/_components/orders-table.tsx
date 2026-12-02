@@ -284,7 +284,7 @@ function OrderDetail({
                 className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-xs"
               >
                 <span>
-                  <strong>#{previous.id.slice(0, 8)}</strong> · {formatDate(previous.createdAt)}
+                  <strong>#{previous.orderNumber}</strong> · {formatDate(previous.createdAt)}
                 </span>
                 <StatusBadge status={previous.status} />
               </li>
@@ -396,12 +396,12 @@ export function OrdersTable({ result }: { result: OrdersResult }) {
             <button
               type="button"
               className="w-full p-4 text-left transition-colors hover:bg-muted/35"
-              aria-label={`Открыть заявку ${order.id.slice(0, 8)}`}
+              aria-label={`Открыть заявку ${order.orderNumber}`}
               onClick={() => setSelected(order)}
             >
               <span className="flex items-start justify-between gap-3">
                 <span>
-                  <strong className="block text-sm">#{order.id.slice(0, 8)}</strong>
+                  <strong className="block text-sm">#{order.orderNumber}</strong>
                   <span className="mt-0.5 block text-muted-foreground text-xs">{formatDate(order.createdAt)}</span>
                 </span>
                 <StatusBadge status={order.status} />
@@ -450,7 +450,7 @@ export function OrdersTable({ result }: { result: OrdersResult }) {
               <Button
                 variant="destructive"
                 size="icon-lg"
-                aria-label={`Удалить заявку ${order.id.slice(0, 8)}`}
+                aria-label={`Удалить заявку ${order.orderNumber}`}
                 onClick={() => setDeleteTarget(order)}
                 disabled={pending}
               >
@@ -483,10 +483,10 @@ export function OrdersTable({ result }: { result: OrdersResult }) {
                   <button
                     type="button"
                     className="block rounded-md text-left hover:text-primary"
-                    aria-label={`Открыть заявку ${order.id.slice(0, 8)}`}
+                    aria-label={`Открыть заявку ${order.orderNumber}`}
                     onClick={() => setSelected(order)}
                   >
-                    <strong className="block">#{order.id.slice(0, 8)}</strong>
+                    <strong className="block">#{order.orderNumber}</strong>
                     <span className="mt-0.5 block text-muted-foreground text-xs">{formatDate(order.createdAt)}</span>
                   </button>
                 </TableCell>
@@ -510,7 +510,7 @@ export function OrdersTable({ result }: { result: OrdersResult }) {
                     className="min-w-40"
                     value={order.status}
                     disabled={pending}
-                    aria-label={`Статус заявки ${order.id.slice(0, 8)}`}
+                    aria-label={`Статус заявки ${order.orderNumber}`}
                     onChange={(event) => changeStatus(order, event.target.value as OrderStatus)}
                   >
                     {ORDER_STATUSES.map((status) => (
@@ -524,7 +524,7 @@ export function OrdersTable({ result }: { result: OrdersResult }) {
                   <Button
                     variant="destructive"
                     size="icon"
-                    aria-label={`Удалить заявку ${order.id.slice(0, 8)}`}
+                    aria-label={`Удалить заявку ${order.orderNumber}`}
                     onClick={() => setDeleteTarget(order)}
                     disabled={pending}
                   >
@@ -553,7 +553,7 @@ export function OrdersTable({ result }: { result: OrdersResult }) {
                 <div className="flex items-start justify-between gap-8">
                   <div>
                     <SheetTitle className="font-extrabold text-2xl tracking-[-0.03em]">
-                      Заявка #{selected.id.slice(0, 8)}
+                      Заявка #{selected.orderNumber}
                     </SheetTitle>
                     <SheetDescription className="mt-1">
                       {formatDate(selected.createdAt)} · {typeLabels[selected.type]}
@@ -578,8 +578,8 @@ export function OrdersTable({ result }: { result: OrdersResult }) {
           <AlertDialogHeader>
             <AlertDialogTitle>Удалить заявку безвозвратно?</AlertDialogTitle>
             <AlertDialogDescription>
-              Заявка #{deleteTarget?.id.slice(0, 8)} и её товарные позиции будут удалены. Если у клиента нет других
-              заявок, его тестовая карточка также будет удалена.
+              Заявка #{deleteTarget?.orderNumber} и её товарные позиции будут удалены. Если у клиента нет других заявок,
+              его тестовая карточка также будет удалена.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

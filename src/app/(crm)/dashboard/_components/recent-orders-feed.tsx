@@ -31,14 +31,14 @@ export function RecentOrdersFeed({ orders, asOf }: { orders: DashboardStats["rec
             return (
               <li key={order.id}>
                 <Link
-                  href={`/orders?search=${encodeURIComponent(order.id)}`}
+                  href={`/orders?search=${order.orderNumber}`}
                   className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg px-1 py-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)_auto_auto]"
                 >
                   <div>
                     <StatusBadge status={order.status} className="max-w-full" />
                   </div>
                   <strong className="col-start-1 min-w-0 break-words font-medium text-slate-800 text-sm sm:col-start-auto">
-                    {order.clientName}
+                    #{order.orderNumber} · {order.clientName}
                   </strong>
                   <span className="col-start-1 truncate text-slate-500 text-xs sm:col-start-auto" title={names}>
                     {productLabel}

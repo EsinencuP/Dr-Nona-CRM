@@ -153,6 +153,7 @@ export function createApplicationsHandler(dependencies: ApplicationsHandlerDepen
           ok: true,
           accepted: true,
           requestId: serviceResult.requestId,
+          orderNumber: serviceResult.orderNumber,
           delivery: serviceResult.delivery,
           replayed: serviceResult.replayed ?? false,
         },

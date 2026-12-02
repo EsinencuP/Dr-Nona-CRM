@@ -14,7 +14,7 @@ export type CrmSlaSnapshot = {
   todayCount: number;
   weekCount: number;
   overdueCount: number;
-  oldestOverdue: Array<{ id: string; createdAt: string; ageMinutes: number }>;
+  oldestOverdue: Array<{ id: string; orderNumber: number; createdAt: string; ageMinutes: number }>;
 };
 
 export type CrmStatusSnapshot = {
@@ -51,7 +51,7 @@ async function readSlaSnapshot(now: Date): Promise<CrmSlaSnapshot> {
       prisma.order.count({ where: { status: "NEW", createdAt: { lte: overdueBefore } } }),
       prisma.order.findMany({
         where: { status: "NEW", createdAt: { lte: overdueBefore } },
-        select: { id: true, createdAt: true },
+        select: { id: true, orderNumber: true, createdAt: true },
         orderBy: [{ createdAt: "asc" }, { id: "asc" }],
         take: 5,
       }),
@@ -67,6 +67,7 @@ async function readSlaSnapshot(now: Date): Promise<CrmSlaSnapshot> {
     overdueCount,
     oldestOverdue: oldestOverdue.map((order) => ({
       id: order.id,
+      orderNumber: order.orderNumber,
       createdAt: order.createdAt.toISOString(),
       ageMinutes: slaAgeMinutes(order.createdAt, now),
     })),

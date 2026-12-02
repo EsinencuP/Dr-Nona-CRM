@@ -109,7 +109,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             id="orders-search"
             name="search"
             defaultValue={filters.search}
-            placeholder="Имя, телефон или ID"
+            placeholder="Номер заказа, имя или телефон"
             className="pl-8"
           />
         </label>

@@ -406,7 +406,7 @@ export function ClientsTable({ clients }: { clients: ClientView[] }) {
                         <li key={order.id} className="grid grid-cols-[1fr_auto] gap-3 rounded-xl border bg-white p-3">
                           <div className="min-w-0">
                             <p className="font-bold text-sm">
-                              #{order.id.slice(0, 8)} · {typeLabels[order.type]}
+                              #{order.orderNumber} · {typeLabels[order.type]}
                             </p>
                             <p className="mt-1 text-muted-foreground text-xs">{formatDate(order.createdAt)}</p>
                           </div>

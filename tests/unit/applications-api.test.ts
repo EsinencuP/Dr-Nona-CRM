@@ -417,13 +417,18 @@ test("reconstructs product URLs from the verified catalogue origin and locale", 
 test("pending delivery never returns a confirmed 201 receipt", async () => {
   const response = await handler({
     requestId: "pending-order",
+    orderNumber: 10000007,
     type: "order",
     delivery: { telegram: "pending" },
     outcome: "success",
     accepted: true,
   })(request());
   expect(response.status).toBe(202);
-  expect(await response.json()).toMatchObject({ accepted: true, delivery: { telegram: "pending" } });
+  expect(await response.json()).toMatchObject({
+    accepted: true,
+    orderNumber: 10000007,
+    delivery: { telegram: "pending" },
+  });
 });
 
 test("an unconfirmed service result never acknowledges CRM acceptance", async () => {

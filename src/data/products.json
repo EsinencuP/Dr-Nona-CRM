@@ -2646,6 +2646,61 @@
     }
   },
   {
+    "slug": "faya-deodorant",
+    "officialName": "Deodorant ( FAYA )",
+    "shortDescription": "Свежесть и защита на весь день с дезодорантами Dr. Nona",
+    "longDescription": "Свежесть и защита на весь день с дезодорантами Dr. Nona\n\nFaya Deodorant — тёплый и глубокий аромат линии FAYA. Защищает от неприятного запаха и пота до 24 часов, оставляя кожу сухой и свежей.\n\nАроматические масла в составе сочетаются с естественным запахом кожи и создают индивидуальное звучание аромата.\n\nДезодорант содержит Halo Complex и соль Мёртвого моря, а также масло жожоба и масло семян шиповника.\n\nВыбирайте свой аромат свежести и уверенности каждый день вместе с Dr. Nona.",
+    "ingredients": null,
+    "howToUse": null,
+    "sku": "320111",
+    "category": "Гигиена",
+    "publicationStatus": "published",
+    "editorialStatus": "ready",
+    "image": "/products/catalog-normalized/faya-deodorant.png",
+    "catalogScale": 1,
+    "imageAlt": "Deodorant ( FAYA ) — изображение продукта на белом фоне",
+    "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+    "officialSourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+    "releasedAt": null,
+    "sourceLastmod": "2026-11-30T00:00:00+00:00",
+    "officialOrder": 33,
+    "popularityRank": 33,
+    "relatedSlugs": [
+      "lady-deodorant",
+      "kiwi-deodorant",
+      "lord-deodorant",
+      "parfum-faya"
+    ],
+    "sourceBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Свежесть и защита на весь день с дезодорантами Dr. Nona"
+      },
+      {
+        "type": "paragraph",
+        "text": "Faya Deodorant — тёплый и глубокий аромат линии FAYA. Защищает от неприятного запаха и пота до 24 часов, оставляя кожу сухой и свежей."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ароматические масла в составе сочетаются с естественным запахом кожи и создают индивидуальное звучание аромата."
+      },
+      {
+        "type": "paragraph",
+        "text": "Дезодорант содержит Halo Complex и соль Мёртвого моря, а также масло жожоба и масло семян шиповника."
+      },
+      {
+        "type": "paragraph",
+        "text": "Выбирайте свой аромат свежести и уверенности каждый день вместе с Dr. Nona."
+      }
+    ],
+    "localSource": {
+      "method": "owner-authored-from-official-source",
+      "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
+      "authoredAt": "2026-11-30",
+      "note": "Owner-requested product absent from drnona.md; copy written from the official Dr. Nona EU shop listing without health claims. SKU verified with the Latvian Dr. Nona representative: https://drnona24.lv/katalog-produktsii/gigiena/zhenskiy-dezodorant-antiperspirant-fiona-95-ml/."
+    }
+  },
+  {
     "slug": "kiwi-deodorant",
     "officialName": "Deodorant ( KIWI )",
     "shortDescription": "Dr. Nona DEODORANT KIWI",
@@ -2663,8 +2718,8 @@
     "officialSourceUrl": "https://drnona.com/product/kiwi-deodorant",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:11+00:00",
-    "officialOrder": 33,
-    "popularityRank": 33,
+    "officialOrder": 34,
+    "popularityRank": 34,
     "relatedSlugs": [
       "lord-deodorant",
       "face-soap",
@@ -2731,8 +2786,8 @@
     "officialSourceUrl": "https://drnona.com/product/lord-deodorant",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:12+00:00",
-    "officialOrder": 34,
-    "popularityRank": 34,
+    "officialOrder": 35,
+    "popularityRank": 35,
     "relatedSlugs": [
       "face-soap",
       "halo-pure-unisex-deodorant-stick",
@@ -2781,8 +2836,8 @@
     "officialSourceUrl": "https://drnona.com/product/face-soap",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:13+00:00",
-    "officialOrder": 35,
-    "popularityRank": 35,
+    "officialOrder": 36,
+    "popularityRank": 36,
     "relatedSlugs": [
       "halo-pure-unisex-deodorant-stick",
       "halo-shenseen-toothpaste",
@@ -2879,8 +2934,8 @@
     "officialSourceUrl": "https://drnona.com/product/halo-pure-unisex-deodorant-stick",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:14+00:00",
-    "officialOrder": 36,
-    "popularityRank": 36,
+    "officialOrder": 37,
+    "popularityRank": 37,
     "relatedSlugs": [
       "halo-shenseen-toothpaste",
       "halo-gel",
@@ -2979,8 +3034,8 @@
     "officialSourceUrl": "https://drnona.com/product/halo-shenseen-toothpaste",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:14+00:00",
-    "officialOrder": 37,
-    "popularityRank": 37,
+    "officialOrder": 38,
+    "popularityRank": 38,
     "relatedSlugs": [
       "halo-gel",
       "frequent-use-tonic-shampoo",
@@ -3073,8 +3128,8 @@
     "officialSourceUrl": "https://drnona.com/product/halo-gel",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:15+00:00",
-    "officialOrder": 38,
-    "popularityRank": 38,
+    "officialOrder": 39,
+    "popularityRank": 39,
     "relatedSlugs": [
       "frequent-use-tonic-shampoo",
       "conditioner",
@@ -3189,8 +3244,8 @@
     "officialSourceUrl": "https://drnona.com/product/frequent-use-tonic-shampoo",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:16+00:00",
-    "officialOrder": 39,
-    "popularityRank": 39,
+    "officialOrder": 40,
+    "popularityRank": 40,
     "relatedSlugs": [
       "conditioner",
       "lipstick-new",
@@ -3302,8 +3357,8 @@
     "officialSourceUrl": "https://drnona.com/product/conditioner",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:17+00:00",
-    "officialOrder": 40,
-    "popularityRank": 40,
+    "officialOrder": 41,
+    "popularityRank": 41,
     "relatedSlugs": [
       "lipstick-new",
       "beauty-mask-for-face",
@@ -3415,8 +3470,8 @@
     "officialSourceUrl": "https://drnona.com/product/lipstick-new",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:18+00:00",
-    "officialOrder": 41,
-    "popularityRank": 41,
+    "officialOrder": 42,
+    "popularityRank": 42,
     "relatedSlugs": [
       "beauty-mask-for-face",
       "salts-camomile",
@@ -3473,8 +3528,8 @@
     "officialSourceUrl": "https://drnona.com/product/beauty-mask-for-face",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:19+00:00",
-    "officialOrder": 42,
-    "popularityRank": 42,
+    "officialOrder": 43,
+    "popularityRank": 43,
     "relatedSlugs": [
       "salts-camomile",
       "salts-ylangylang",
@@ -3586,8 +3641,8 @@
     "officialSourceUrl": "https://drnona.com/product/salts-camomile",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:19+00:00",
-    "officialOrder": 43,
-    "popularityRank": 43,
+    "officialOrder": 44,
+    "popularityRank": 44,
     "relatedSlugs": [
       "salts-ylangylang",
       "salts-rosemary",
@@ -3699,8 +3754,8 @@
     "officialSourceUrl": "https://drnona.com/product/salts-ylangylang",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:20+00:00",
-    "officialOrder": 44,
-    "popularityRank": 44,
+    "officialOrder": 45,
+    "popularityRank": 45,
     "relatedSlugs": [
       "salts-rosemary",
       "salts-lavander",
@@ -3813,8 +3868,8 @@
     "officialSourceUrl": "https://drnona.com/product/salts-rosemary",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:21+00:00",
-    "officialOrder": 45,
-    "popularityRank": 45,
+    "officialOrder": 46,
+    "popularityRank": 46,
     "relatedSlugs": [
       "salts-lavander",
       "mouthwash",
@@ -3928,8 +3983,8 @@
     "officialSourceUrl": "https://drnona.com/product/salts-lavander",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:22+00:00",
-    "officialOrder": 46,
-    "popularityRank": 46,
+    "officialOrder": 47,
+    "popularityRank": 47,
     "relatedSlugs": [
       "mouthwash",
       "dead-sea-water-compresses",
@@ -4041,8 +4096,8 @@
     "officialSourceUrl": "https://drnona.com/product/after-shave-lord",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:25+00:00",
-    "officialOrder": 47,
-    "popularityRank": 47,
+    "officialOrder": 48,
+    "popularityRank": 48,
     "relatedSlugs": [
       "perfume-kiwi",
       "perfume-lady",
@@ -4115,8 +4170,8 @@
     "officialSourceUrl": "https://drnona.com/product/perfume-kiwi",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:26+00:00",
-    "officialOrder": 48,
-    "popularityRank": 48,
+    "officialOrder": 49,
+    "popularityRank": 49,
     "relatedSlugs": [
       "perfume-lady",
       "parfum-faya",
@@ -4176,8 +4231,8 @@
     "officialSourceUrl": "https://drnona.com/product/perfume-lady",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:26+00:00",
-    "officialOrder": 49,
-    "popularityRank": 49,
+    "officialOrder": 50,
+    "popularityRank": 50,
     "relatedSlugs": [
       "parfum-faya",
       "after-shave-lord",
@@ -4241,8 +4296,8 @@
     "officialSourceUrl": "https://drnona.com/product/parfum-faya",
     "releasedAt": null,
     "sourceLastmod": "2026-02-06T14:39:27+00:00",
-    "officialOrder": 50,
-    "popularityRank": 50,
+    "officialOrder": 51,
+    "popularityRank": 51,
     "relatedSlugs": [
       "after-shave-lord",
       "perfume-kiwi",
@@ -4302,61 +4357,6 @@
       "method": "verbatim-md-no-emoji",
       "sourceUrl": "https://www.drnona.md/parfume_faya",
       "textHash": "04841415c309e9baadc7aa874beb800c351220f0fc67cd36a6bcfe1fcdb6b6e4"
-    }
-  },
-  {
-    "slug": "faya-deodorant",
-    "officialName": "Deodorant ( FAYA )",
-    "shortDescription": "Свежесть и защита на весь день с дезодорантами Dr. Nona",
-    "longDescription": "Свежесть и защита на весь день с дезодорантами Dr. Nona\n\nFaya Deodorant — тёплый и глубокий аромат линии FAYA. Защищает от неприятного запаха и пота до 24 часов, оставляя кожу сухой и свежей.\n\nАроматические масла в составе сочетаются с естественным запахом кожи и создают индивидуальное звучание аромата.\n\nДезодорант содержит Halo Complex и соль Мёртвого моря, а также масло жожоба и масло семян шиповника.\n\nВыбирайте свой аромат свежести и уверенности каждый день вместе с Dr. Nona.",
-    "ingredients": null,
-    "howToUse": null,
-    "sku": "",
-    "category": "Гигиена",
-    "publicationStatus": "published",
-    "editorialStatus": "ready",
-    "image": "/products/catalog-normalized/faya-deodorant.png",
-    "catalogScale": 1,
-    "imageAlt": "Deodorant ( FAYA ) — изображение продукта на белом фоне",
-    "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
-    "officialSourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
-    "releasedAt": null,
-    "sourceLastmod": "2026-11-30T00:00:00+00:00",
-    "officialOrder": 51,
-    "popularityRank": 51,
-    "relatedSlugs": [
-      "lady-deodorant",
-      "kiwi-deodorant",
-      "lord-deodorant",
-      "parfum-faya"
-    ],
-    "sourceBlocks": [
-      {
-        "type": "paragraph",
-        "text": "Свежесть и защита на весь день с дезодорантами Dr. Nona"
-      },
-      {
-        "type": "paragraph",
-        "text": "Faya Deodorant — тёплый и глубокий аромат линии FAYA. Защищает от неприятного запаха и пота до 24 часов, оставляя кожу сухой и свежей."
-      },
-      {
-        "type": "paragraph",
-        "text": "Ароматические масла в составе сочетаются с естественным запахом кожи и создают индивидуальное звучание аромата."
-      },
-      {
-        "type": "paragraph",
-        "text": "Дезодорант содержит Halo Complex и соль Мёртвого моря, а также масло жожоба и масло семян шиповника."
-      },
-      {
-        "type": "paragraph",
-        "text": "Выбирайте свой аромат свежести и уверенности каждый день вместе с Dr. Nona."
-      }
-    ],
-    "localSource": {
-      "method": "owner-authored-from-official-source",
-      "sourceUrl": "https://drnona.shop/products/copy-of-dr-nona-kiwi-halo-deodorant-antiperspirant-for-women-ladies-kiwi-sweat-95ml",
-      "authoredAt": "2026-11-30",
-      "note": "Owner-requested product absent from drnona.md; copy written from the official Dr. Nona EU shop listing without health claims."
     }
   }
 ]

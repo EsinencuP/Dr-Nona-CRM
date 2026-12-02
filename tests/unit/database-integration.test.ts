@@ -199,7 +199,7 @@ describe("database and status integration", () => {
         phoneNormalized: testPhoneNormalized,
         region: "Кишинёв",
         type: "order",
-        telegramPayload: `test lifecycle ${orderId}`,
+        telegramPayload: () => `test lifecycle ${orderId}`,
         products: [{ slug: "solaris-body-lotion", quantity: 3 }],
       },
       db,
@@ -207,6 +207,7 @@ describe("database and status integration", () => {
     expect(saveResult).toEqual({
       success: true,
       orderId,
+      orderNumber: expect.any(Number),
       disposition: "created",
     });
 
@@ -289,7 +290,7 @@ describe("database and status integration", () => {
               consultationSlotId: slot.id,
               eventDate,
               eventTime,
-              telegramPayload: `test slot ${requestId}`,
+              telegramPayload: () => `test slot ${requestId}`,
             },
             db,
           ),
@@ -329,7 +330,7 @@ describe("database and status integration", () => {
       email: "ana@example.test",
       region: "Кишинёв",
       type: "order" as const,
-      telegramPayload: "test profile payload",
+      telegramPayload: () => "test profile payload",
       products: [{ slug: "solaris-body-lotion", quantity: 1 }],
     };
     await expect(saveApplicationToDb({ ...original, requestId: firstId }, db)).resolves.toMatchObject({
@@ -440,12 +441,13 @@ describe("database and status integration", () => {
       phoneNormalized: testPhoneNormalized,
       region: "Кишинёв",
       type: "order" as const,
-      telegramPayload: "test price payload",
+      telegramPayload: () => "test price payload",
       products: [{ slug: priceTestSlug, quantity: 2 }],
     };
     await expect(saveApplicationToDb(input, db)).resolves.toEqual({
       success: true,
       orderId: firstId,
+      orderNumber: expect.any(Number),
       disposition: "created",
     });
     await db.productCatalog.update({
@@ -456,6 +458,7 @@ describe("database and status integration", () => {
     await expect(saveApplicationToDb({ ...input, requestId: secondId }, db)).resolves.toEqual({
       success: true,
       orderId: secondId,
+      orderNumber: expect.any(Number),
       disposition: "created",
     });
     const first = await db.orderItem.findFirstOrThrow({
@@ -494,7 +497,7 @@ describe("database and status integration", () => {
       phoneNormalized: testPhoneNormalized,
       region: "Кишинёв",
       type: "order" as const,
-      telegramPayload: "test idempotency payload",
+      telegramPayload: () => "test idempotency payload",
       products: [{ slug: "solaris-body-lotion", quantity: 1 }],
     };
 
@@ -507,6 +510,9 @@ describe("database and status integration", () => {
     expect(created?.success).toBe(true);
     expect(waiting?.success).toBe(true);
     if (!created?.success) throw new Error("Expected one created idempotent request");
+    expect(created.orderNumber).toBeGreaterThanOrEqual(10000000);
+    expect(created.orderNumber).toBeLessThanOrEqual(99999999);
+    expect(waiting).toMatchObject({ orderId: created.orderId, orderNumber: created.orderNumber });
     idempotencyOrderIds.push(created.orderId);
     expect(await db.order.count({ where: { id: { in: [firstId, secondId] } } })).toBe(1);
 
@@ -516,6 +522,7 @@ describe("database and status integration", () => {
     ).resolves.toEqual({
       success: true,
       orderId: created.orderId,
+      orderNumber: created.orderNumber,
       disposition: "replay",
     });
     await expect(
@@ -533,6 +540,8 @@ describe("database and status integration", () => {
       orderId: retryId,
       disposition: "created",
     });
+    if (!initialRetry.success) throw new Error("Expected the retry order to be persisted");
+    expect(initialRetry.orderNumber).not.toBe(created.orderNumber);
     idempotencyOrderIds.push(retryId);
     await expect(markApplicationDeliveryFailed(retryId, "NETWORK_ERROR", db)).resolves.toBe(true);
     await expect(
@@ -540,6 +549,7 @@ describe("database and status integration", () => {
     ).resolves.toEqual({
       success: true,
       orderId: retryId,
+      orderNumber: initialRetry.orderNumber,
       disposition: "retry",
     });
 
@@ -616,7 +626,7 @@ describe("database and status integration", () => {
           phoneNormalized: testPhoneNormalized,
           region: "Кишинёв",
           type: "order",
-          telegramPayload: "durable payload",
+          telegramPayload: () => "durable payload",
           products: [{ slug: "solaris-body-lotion", quantity: 1 }],
         },
         db,
@@ -672,7 +682,7 @@ describe("database and status integration", () => {
         phoneNormalized: testPhoneNormalized,
         region: "Кишинёв",
         type: "order",
-        telegramPayload: "review payload",
+        telegramPayload: () => "review payload",
         products: [{ slug: "solaris-body-lotion", quantity: 1 }],
       },
       db,

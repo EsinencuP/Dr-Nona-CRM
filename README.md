@@ -79,7 +79,11 @@ npm run build
 
 `vercel.json` запускает `npm run db:migrate:deploy` перед `npm run build`: версия не публикуется при ошибке миграции. Оба URL должны относиться к одной базе соответствующего environment; для preview используйте отдельную базу. Проверяйте обратную совместимость каждой миграции: она применяется до переключения трафика. Локальный `npm run build` сам по себе базу не меняет.
 
-В e-catalog задайте `CRM_APPLICATIONS_API_URL=https://<crm-domain>/api/applications` и `VITE_CRM_URL=https://<crm-domain>/dashboard`. В CRM задайте production-origin e-catalog в `CONTACT_ALLOWED_ORIGINS`.
+Рабочий Vercel-проект называется `productron-crm`. Прежний проект CRM пропускает сборки этого репозитория, чтобы его база не получала миграции Productron.
+
+В e-catalog задайте `CRM_APPLICATIONS_API_URL=https://<crm-domain>/api/applications`. В CRM задайте production-origin e-catalog в `CONTACT_ALLOWED_ORIGINS`.
+
+По восьмизначному номеру из подтверждения заказа можно найти запись в CRM или через команду Telegram `/order`. Старые UUID продолжают работать для поиска.
 
 ## Источник интерфейсного шаблона
 

@@ -349,23 +349,29 @@ describe("POST /api/telegram-webhook", () => {
     expect(updateOrderStatus).not.toHaveBeenCalled();
   });
 
-  test("serves only redacted manager summaries for the approved command set", async () => {
-    const sendText = vi.fn(async () => undefined);
-    const getOrderSummary = vi.fn(async () => "Заявка #550e8400-e29b-41d4-a716-446655440000\nСтатус: NEW");
-    const handler = createTelegramWebhookHandler({
-      getEnvironment: () => env,
-      updateOrderStatus: vi.fn(async () => true),
-      sendText,
-      getOrderSummary,
-    });
-    const update = replyUpdate("/order 550e8400-e29b-41d4-a716-446655440000");
+  test.each(["10000001", "550e8400-e29b-41d4-a716-446655440000"])(
+    "serves a redacted manager summary for %s",
+    async (reference) => {
+      const sendText = vi.fn(async () => undefined);
+      const getOrderSummary = vi.fn(async () => ({
+        orderId: "550e8400-e29b-41d4-a716-446655440000",
+        text: "Заявка #10000001\nСтатус: NEW",
+      }));
+      const handler = createTelegramWebhookHandler({
+        getEnvironment: () => env,
+        updateOrderStatus: vi.fn(async () => true),
+        sendText,
+        getOrderSummary,
+      });
+      const update = replyUpdate(`/order ${reference}`);
 
-    await handler(makeRequest(update));
+      await handler(makeRequest(update));
 
-    expect(getOrderSummary).toHaveBeenCalledWith("550e8400-e29b-41d4-a716-446655440000");
-    expect(sendText).toHaveBeenCalledWith(expect.stringContaining("Статус: NEW"), env);
-    expect(JSON.stringify(sendText.mock.calls)).not.toMatch(/Ana|069|example\.test/u);
-  });
+      expect(getOrderSummary).toHaveBeenCalledWith(reference);
+      expect(sendText).toHaveBeenCalledWith(expect.stringContaining("Статус: NEW"), env);
+      expect(JSON.stringify(sendText.mock.calls)).not.toMatch(/Ana|069|example\.test/u);
+    },
+  );
 
   test("does not edit Telegram presentation when the lifecycle transition is illegal", async () => {
     const editMessage = vi.fn();

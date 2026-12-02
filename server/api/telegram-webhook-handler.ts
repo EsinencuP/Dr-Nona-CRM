@@ -10,6 +10,7 @@ import {
 import { deleteTelegramMessage, editTelegramMessage } from "../applications/providers/telegram-edit";
 import { sendTelegramApplication } from "../applications/providers/telegram-provider";
 import { jsonResponse } from "../http/json-response";
+import { parseOrderNumber } from "../orders/order-number";
 import { type OrderStatusTransitionResult, transitionOrderStatus } from "../orders/order-status-service";
 import {
   completeTelegramCommandAudit,
@@ -239,14 +240,15 @@ export function createTelegramWebhookHandler(dependencies: WebhookHandlerDepende
         await sendText(await (dependencies.getOverdueSummary ?? getOverdueOrderSummary)());
         await complete("OVERDUE_SENT");
       } else {
-        const orderId = normalized.replace(/^\/order(?:@[a-z0-9_]+)?\s*/iu, "").trim();
-        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(orderId)) {
-          await sendText("Укажите полный ID: /order <uuid>.");
+        const reference = normalized.replace(/^\/order(?:@[a-z0-9_]+)?\s*/iu, "").trim();
+        const legacyId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(reference);
+        if (parseOrderNumber(reference) === undefined && !legacyId) {
+          await sendText("Укажите восьмизначный номер заказа: /order 10000001.");
           await complete("REJECTED_INVALID_ID");
         } else {
-          const summary = await (dependencies.getOrderSummary ?? getRedactedOrderSummary)(orderId);
-          await sendText(summary ?? "Заявка не найдена.");
-          await complete(summary ? "ORDER_SENT" : "ORDER_NOT_FOUND", summary ? orderId : undefined);
+          const summary = await (dependencies.getOrderSummary ?? getRedactedOrderSummary)(reference);
+          await sendText(summary?.text ?? "Заявка не найдена.");
+          await complete(summary ? "ORDER_SENT" : "ORDER_NOT_FOUND", summary?.orderId);
         }
       }
       return jsonResponse({ ok: true }, 200);

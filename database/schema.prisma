@@ -147,6 +147,7 @@ enum CustomerNotificationState {
 // UTM fields are filled automatically from URL params (server reads them from body).
 model Order {
   id                  String   @id @default(uuid())
+  orderNumber         Int      @unique @default(autoincrement())
   clientId            String
   type                OrderType
   status              OrderStatus @default(NEW)

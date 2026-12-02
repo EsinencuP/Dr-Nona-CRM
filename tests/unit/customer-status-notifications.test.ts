@@ -62,6 +62,7 @@ describe("customer status notifications", () => {
       order: {
         findUnique: vi.fn(async () => ({
           id: "test-order",
+          orderNumber: 10000003,
           locale: "ro-MD",
           client: { phoneNormalized: "+37369123456", customerNotificationsOptOutAt: null },
         })),
@@ -83,11 +84,16 @@ describe("customer status notifications", () => {
       outcome: "already_accepted",
     });
     expect(fetchImpl).toHaveBeenCalledOnce();
+    expect(fetchImpl).toHaveBeenCalledWith(
+      "https://api.sms.md/v1/messages",
+      expect.objectContaining({ body: expect.stringContaining("10000003") }),
+    );
   });
 
   test("does not send after opt-out or without activation", async () => {
     const findUnique = vi.fn(async () => ({
       id: "test-order",
+      orderNumber: 10000003,
       locale: "ru-MD",
       client: { phoneNormalized: "+37369123456", customerNotificationsOptOutAt: new Date() },
     }));
@@ -116,6 +122,7 @@ describe("customer status notifications", () => {
       order: {
         findUnique: vi.fn(async () => ({
           id: "test-order",
+          orderNumber: 10000003,
           locale: "ru-MD",
           client: { phoneNormalized: "+37369123456", customerNotificationsOptOutAt: null },
         })),

@@ -39,7 +39,7 @@ export type DbWriteInput = {
   entryPoint?: string;
   sessionHistory?: string;
   attribution?: Prisma.InputJsonValue;
-  telegramPayload: string;
+  telegramPayload: (orderNumber: number) => string;
   products?: Array<{
     slug: string;
     quantity: number;
@@ -54,7 +54,7 @@ export type IdempotencyWriteContext = {
 };
 
 export type DbWriteResult =
-  | { success: true; orderId: string; disposition: "created" | "retry" | "replay" | "in_progress" }
+  | { success: true; orderId: string; orderNumber: number; disposition: "created" | "retry" | "replay" | "in_progress" }
   | { success: false; disposition: "conflict" | "slot_unavailable" | "failure"; error: string };
 
 export type { OrderStatus };
@@ -193,19 +193,22 @@ export async function saveApplicationToDb(
       await transaction.telegramOutbox.create({
         data: {
           orderId: createdOrder.id,
-          payload: input.telegramPayload,
+          payload: input.telegramPayload(createdOrder.orderNumber),
         },
       });
       return createdOrder;
     });
 
-    return { success: true, orderId: order.id, disposition: "created" };
+    return { success: true, orderId: order.id, orderNumber: order.orderNumber, disposition: "created" };
   } catch (error) {
     if (error instanceof Error && error.message === "CONSULTATION_SLOT_UNAVAILABLE") {
       return { success: false, disposition: "slot_unavailable", error: error.message };
     }
     if (idempotency && error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      const existing = await db.applicationSubmission.findUnique({ where: { keyHash: idempotency.keyHash } });
+      const existing = await db.applicationSubmission.findUnique({
+        where: { keyHash: idempotency.keyHash },
+        include: { order: { select: { orderNumber: true } } },
+      });
       if (existing) {
         if (existing.expiresAt <= idempotency.now && allowExpiredRetry) {
           await db.applicationSubmission.deleteMany({
@@ -216,11 +219,12 @@ export async function saveApplicationToDb(
         if (existing.payloadHash !== idempotency.payloadHash) {
           return { success: false, disposition: "conflict", error: "IDEMPOTENCY_CONFLICT" };
         }
+        const reference = { orderId: existing.requestId, orderNumber: existing.order.orderNumber };
         if (existing.state === ApplicationSubmissionState.DELIVERED) {
-          return { success: true, orderId: existing.requestId, disposition: "replay" };
+          return { success: true, ...reference, disposition: "replay" };
         }
         if (existing.state === ApplicationSubmissionState.DELIVERY_STARTED) {
-          return { success: true, orderId: existing.requestId, disposition: "in_progress" };
+          return { success: true, ...reference, disposition: "in_progress" };
         }
         const [acquired] = await db.$transaction([
           db.applicationSubmission.updateMany({
@@ -241,8 +245,8 @@ export async function saveApplicationToDb(
           }),
         ]);
         return acquired.count === 1
-          ? { success: true, orderId: existing.requestId, disposition: "retry" }
-          : { success: true, orderId: existing.requestId, disposition: "in_progress" };
+          ? { success: true, ...reference, disposition: "retry" }
+          : { success: true, ...reference, disposition: "in_progress" };
       }
     }
     const message = error instanceof Error ? error.message : String(error);

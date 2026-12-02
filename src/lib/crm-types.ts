@@ -43,6 +43,7 @@ export type DashboardStats = {
   peakHours: Array<{ hour: number; count: number }>;
   recentOrders: Array<{
     id: string;
+    orderNumber: number;
     clientName: string;
     type: string;
     status: OrderStatus;
@@ -64,12 +65,13 @@ export type DashboardStats = {
     todayCount: number;
     weekCount: number;
     overdueCount: number;
-    oldestOverdue: Array<{ id: string; createdAt: string; ageMinutes: number }>;
+    oldestOverdue: Array<{ id: string; orderNumber: number; createdAt: string; ageMinutes: number }>;
   };
 };
 
 export type OrderView = {
   id: string;
+  orderNumber: number;
   createdAt: string;
   type: OrderType;
   status: OrderStatus;
@@ -116,7 +118,7 @@ export type OrderView = {
     phoneNormalized: string;
     email: string | null;
     region: string;
-    previousOrders: Array<{ id: string; createdAt: string; status: OrderStatus; type: OrderType }>;
+    previousOrders: Array<{ id: string; orderNumber: number; createdAt: string; status: OrderStatus; type: OrderType }>;
   };
   items: Array<{ id: string; productSlug: string; name: string; quantity: number; priceAtPurchase: number }>;
 };
@@ -153,6 +155,7 @@ export type ClientView = {
   };
   orders: Array<{
     id: string;
+    orderNumber: number;
     createdAt: string;
     type: OrderType;
     status: OrderStatus;

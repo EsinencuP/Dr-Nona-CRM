@@ -271,7 +271,7 @@ export function CrmStatusWidget({ initialSnapshot }: { initialSnapshot: CrmStatu
                 <ul className="mt-4 space-y-2 border-slate-200 border-t pt-3 text-xs">
                   {sla.oldestOverdue.map((order) => (
                     <li key={order.id} className="flex justify-between gap-3">
-                      <span className="font-semibold text-slate-800">#{order.id.slice(0, 8)}</span>
+                      <span className="font-semibold text-slate-800">#{order.orderNumber}</span>
                       <span className="text-slate-500 tabular-nums">{order.ageMinutes} мин без действия</span>
                     </li>
                   ))}

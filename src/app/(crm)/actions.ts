@@ -37,6 +37,7 @@ import {
   createConsultationSlot,
 } from "../../../server/consultations/consultation-slots";
 import { CRM_SLA_MINUTES, CRM_TIMEZONE, getSlaWindows, slaAgeMinutes } from "../../../server/operations/sla-policy";
+import { parseOrderNumber } from "../../../server/orders/order-number";
 import { transitionOrderStatus } from "../../../server/orders/order-status-service";
 import { normalizePhone } from "../../../shared/applications/application-schema";
 import { MOLDOVA_REGIONS } from "../../../shared/constants/moldova-regions";
@@ -119,6 +120,7 @@ export async function getDashboardStats(requestedRange: DashboardRange): Promise
           take: 8,
           select: {
             id: true,
+            orderNumber: true,
             type: true,
             status: true,
             createdAt: true,
@@ -131,7 +133,7 @@ export async function getDashboardStats(requestedRange: DashboardRange): Promise
         prisma.order.count({ where: { status: "NEW", createdAt: { lte: overdueBefore } } }),
         prisma.order.findMany({
           where: { status: "NEW", createdAt: { lte: overdueBefore } },
-          select: { id: true, createdAt: true },
+          select: { id: true, orderNumber: true, createdAt: true },
           orderBy: [{ createdAt: "asc" }, { id: "asc" }],
           take: 5,
         }),
@@ -148,6 +150,7 @@ export async function getDashboardStats(requestedRange: DashboardRange): Promise
     productNames: new Map(products.map((product) => [product.slug, product.name])),
     recentOrders: recent.map((order) => ({
       id: order.id,
+      orderNumber: order.orderNumber,
       clientName: `${order.client.firstName} ${order.client.lastName}`.trim(),
       type: order.type,
       status: toStatus(order.status),
@@ -163,6 +166,7 @@ export async function getDashboardStats(requestedRange: DashboardRange): Promise
       overdueCount,
       oldestOverdue: oldestOverdue.map((order) => ({
         id: order.id,
+        orderNumber: order.orderNumber,
         createdAt: order.createdAt.toISOString(),
         ageMinutes: slaAgeMinutes(order.createdAt, now),
       })),
@@ -183,7 +187,9 @@ export async function getOrders(filters: OrderFilters = {}): Promise<OrdersResul
   if (filters.region) where.client = { region: filters.region };
   if (filters.search?.trim()) {
     const search = filters.search.trim();
+    const orderNumber = parseOrderNumber(search);
     where.OR = [
+      ...(orderNumber === undefined ? [] : [{ orderNumber }]),
       { id: { contains: search } },
       { client: { firstName: { contains: search } } },
       { client: { lastName: { contains: search } } },
@@ -209,7 +215,7 @@ export async function getOrders(filters: OrderFilters = {}): Promise<OrdersResul
         client: {
           include: {
             orders: {
-              select: { id: true, createdAt: true, status: true, type: true },
+              select: { id: true, orderNumber: true, createdAt: true, status: true, type: true },
               orderBy: { createdAt: "desc" },
               take: 8,
             },
@@ -225,6 +231,7 @@ export async function getOrders(filters: OrderFilters = {}): Promise<OrdersResul
   return {
     rows: orders.map((order) => ({
       id: order.id,
+      orderNumber: order.orderNumber,
       createdAt: order.createdAt.toISOString(),
       type: toType(order.type),
       status: toStatus(order.status),
@@ -277,6 +284,7 @@ export async function getOrders(filters: OrderFilters = {}): Promise<OrdersResul
           .filter((previous) => previous.id !== order.id)
           .map((previous) => ({
             id: previous.id,
+            orderNumber: previous.orderNumber,
             createdAt: previous.createdAt.toISOString(),
             status: toStatus(previous.status),
             type: toType(previous.type),
@@ -461,6 +469,7 @@ export async function getClients(search = ""): Promise<ClientView[]> {
       })(),
       orders: client.orders.map((order) => ({
         id: order.id,
+        orderNumber: order.orderNumber,
         createdAt: order.createdAt.toISOString(),
         type: toType(order.type),
         status: toStatus(order.status),

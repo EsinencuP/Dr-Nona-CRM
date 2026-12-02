@@ -31,10 +31,11 @@ const failed = (): ProviderResult => ({
 function dependencies(telegram: () => Promise<ProviderResult>) {
   let persistedPayload = "";
   const saveApplication = vi.fn<NonNullable<ApplicationServiceDependencies["saveApplication"]>>(async (write) => {
-    persistedPayload = write.telegramPayload;
+    persistedPayload = write.telegramPayload(10000001);
     return {
       success: true as const,
       orderId: "request-fixed",
+      orderNumber: 10000001,
       disposition: "created" as const,
     };
   });
@@ -166,12 +167,18 @@ describe("application service", () => {
     deps.saveApplication = vi.fn(async () => ({
       success: true as const,
       orderId: "original-request",
+      orderNumber: 10000002,
       disposition: "replay" as const,
     }));
 
     const result = await processApplication(input, deps, { idempotencyKey: "same-key" });
 
-    expect(result).toMatchObject({ outcome: "success", requestId: "original-request", replayed: true });
+    expect(result).toMatchObject({
+      outcome: "success",
+      requestId: "original-request",
+      orderNumber: 10000002,
+      replayed: true,
+    });
     expect(deps.sendTelegram).not.toHaveBeenCalled();
     expect(deps.deliverOutbox).not.toHaveBeenCalled();
   });
@@ -184,7 +191,7 @@ describe("application service", () => {
     deps.saveApplication = vi.fn(async () =>
       disposition === "conflict"
         ? { success: false as const, disposition, error: "IDEMPOTENCY_CONFLICT" }
-        : { success: true as const, orderId: "original-request", disposition },
+        : { success: true as const, orderId: "original-request", orderNumber: 10000002, disposition },
     );
 
     const result = await processApplication(input, deps, { idempotencyKey: "same-key" });
@@ -199,10 +206,11 @@ describe("application service", () => {
     deps.saveApplication = vi.fn(async () => ({
       success: true as const,
       orderId: "original-request",
+      orderNumber: 10000002,
       disposition: "retry" as const,
     }));
     deps.deliverOutbox = vi.fn(async (orderId, send) => {
-      const provider = await send(`ID заявки: ${orderId}`);
+      const provider = await send("Номер заказа: 10000002");
       return provider.status === "sent"
         ? { orderId, delivery: "sent" as const, state: "DELIVERED" as const, attempts: 1 }
         : { orderId, delivery: "failed" as const, state: "TERMINAL" as const, attempts: 1 };
@@ -213,8 +221,8 @@ describe("application service", () => {
     expect(result).toMatchObject({ outcome: "success", requestId: "original-request" });
     expect(deps.sendTelegram).toHaveBeenCalledOnce();
     expect(deps.sendTelegram).toHaveBeenCalledWith(
-      expect.objectContaining({ requestId: "original-request" }),
-      expect.stringContaining("original-request"),
+      expect.objectContaining({ requestId: "original-request", orderNumber: 10000002 }),
+      expect.stringContaining("10000002"),
     );
     expect(deps.deliverOutbox).toHaveBeenCalledWith("original-request", expect.any(Function));
   });
