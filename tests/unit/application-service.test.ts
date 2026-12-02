@@ -91,11 +91,13 @@ describe("application service", () => {
     expect(deps.deliverOutbox).not.toHaveBeenCalled();
   });
 
-  test("uses the server request ID in the Telegram message", async () => {
+  test("uses the stored short number in the Telegram message and receipt", async () => {
     const deps = dependencies(() => Promise.resolve(sent()));
-    await processApplication(input, deps);
+    const result = await processApplication(input, deps);
     const telegramCalls = deps.sendTelegram.mock.calls as unknown as [unknown, string][];
-    expect(telegramCalls[0][1]).toContain("request-fixed");
+    expect(telegramCalls[0][1]).toContain("Номер заказа: 10000001");
+    expect(telegramCalls[0][1]).not.toContain("request-fixed");
+    expect(result).toMatchObject({ requestId: "request-fixed", orderNumber: 10000001 });
   });
 
   test("passes selected quantities to the record and Telegram message", async () => {
